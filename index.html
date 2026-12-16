@@ -1,0 +1,304 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101c2c">
+  <title>Vibe Coding：AI 協作開發應用</title>
+  <style>
+    :root {
+      color-scheme: light;
+      font-family: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", system-ui, sans-serif;
+      color: #172336;
+      background: #f5f7fa;
+      font-synthesis: none;
+      text-rendering: optimizeLegibility;
+      -webkit-font-smoothing: antialiased;
+      --muted: #64748b;
+      --accent: #287c72;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      min-width: 320px;
+      min-height: 100vh;
+      margin: 0;
+    }
+
+    .hero {
+      position: relative;
+      overflow: hidden;
+      padding: 68px 24px 96px;
+      color: #f8fafc;
+      background:
+        radial-gradient(ellipse at 82% 15%, rgba(56, 189, 168, .2), transparent 34%),
+        linear-gradient(135deg, #101c2c 0%, #172b3b 58%, #1d4849 100%);
+    }
+
+    .hero::after {
+      position: absolute;
+      right: -100px;
+      bottom: -240px;
+      width: 460px;
+      height: 460px;
+      border: 1px solid rgba(255, 255, 255, .1);
+      border-radius: 50%;
+      box-shadow: 0 0 0 44px rgba(255, 255, 255, .025), 0 0 0 88px rgba(255, 255, 255, .02);
+      content: "";
+      pointer-events: none;
+    }
+
+    .hero-content,
+    main {
+      width: min(100% - 48px, 1080px);
+      margin-inline: auto;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      margin: 0 0 20px;
+      color: #a7e4d8;
+      font-size: .78rem;
+      font-weight: 700;
+      letter-spacing: .14em;
+      text-transform: uppercase;
+    }
+
+    .eyebrow::before {
+      width: 22px;
+      height: 2px;
+      background: #65cdb5;
+      content: "";
+    }
+
+    h1 {
+      max-width: 760px;
+      margin: 0;
+      font-size: clamp(2.2rem, 5vw, 3.8rem);
+      font-weight: 700;
+      letter-spacing: -.045em;
+      line-height: 1.2;
+    }
+
+    .hero-description {
+      max-width: 620px;
+      margin: 22px 0 0;
+      color: #c3d0db;
+      font-size: clamp(1rem, 2vw, 1.12rem);
+      line-height: 1.8;
+    }
+
+    main {
+      position: relative;
+      z-index: 1;
+      margin-top: -36px;
+      padding-bottom: 56px;
+    }
+
+    .section-heading {
+      display: flex;
+      align-items: end;
+      justify-content: space-between;
+      gap: 16px;
+      margin: 0 0 20px;
+    }
+
+    .section-heading h2 {
+      margin: 0;
+      color: #172336;
+      font-size: 1.2rem;
+      letter-spacing: -.02em;
+    }
+
+    .section-heading p {
+      margin: 0;
+      color: var(--muted);
+      font-size: .88rem;
+    }
+
+    .case-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 20px;
+    }
+
+    .case-card {
+      display: flex;
+      min-height: 280px;
+      flex-direction: column;
+      padding: 26px;
+      border: 1px solid #e6ebf0;
+      border-radius: 16px;
+      background: #fff;
+      box-shadow: 0 12px 30px rgba(27, 44, 64, .07);
+      transition: transform .2s ease, box-shadow .2s ease, border-color .2s ease;
+    }
+
+    .case-card:hover {
+      transform: translateY(-4px);
+      border-color: #cbdedb;
+      box-shadow: 0 18px 38px rgba(27, 44, 64, .12);
+    }
+
+    .case-number {
+      display: grid;
+      width: 42px;
+      height: 42px;
+      place-items: center;
+      border-radius: 12px;
+      color: #20685f;
+      background: #e7f5f1;
+      font-size: .8rem;
+      font-weight: 800;
+      letter-spacing: .04em;
+    }
+
+    .case-card:nth-child(2) .case-number {
+      color: #94620e;
+      background: #fff4dc;
+    }
+
+    .case-card:nth-child(3) .case-number {
+      color: #4c5da4;
+      background: #edf0ff;
+    }
+
+    .case-card h3 {
+      margin: 22px 0 9px;
+      color: #172336;
+      font-size: 1.25rem;
+      letter-spacing: -.025em;
+    }
+
+    .case-card p {
+      margin: 0 0 24px;
+      color: var(--muted);
+      font-size: .94rem;
+      line-height: 1.75;
+    }
+
+    .case-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      align-self: flex-start;
+      margin-top: auto;
+      color: var(--accent);
+      font-size: .92rem;
+      font-weight: 700;
+      text-decoration: none;
+    }
+
+    .case-link::after {
+      content: "→";
+      transition: transform .2s ease;
+    }
+
+    .case-link:hover::after {
+      transform: translateX(4px);
+    }
+
+    .case-link:focus-visible {
+      outline: 3px solid #83d8c6;
+      outline-offset: 5px;
+      border-radius: 2px;
+    }
+
+    footer {
+      padding: 20px 24px 30px;
+      color: #718096;
+      font-size: .82rem;
+      text-align: center;
+    }
+
+    @media (max-width: 760px) {
+      .hero {
+        padding: 52px 0 76px;
+      }
+
+      .case-grid {
+        grid-template-columns: 1fr;
+        gap: 14px;
+      }
+
+      .case-card {
+        min-height: 0;
+        padding: 22px;
+      }
+
+      .case-card h3 {
+        margin-top: 17px;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .hero-content,
+      main {
+        width: min(100% - 36px, 1080px);
+      }
+
+      .section-heading {
+        align-items: start;
+        flex-direction: column;
+        gap: 5px;
+      }
+
+      .hero-description {
+        margin-top: 16px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *,
+      *::before,
+      *::after {
+        scroll-behavior: auto !important;
+        transition-duration: .01ms !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="hero">
+    <div class="hero-content">
+      <p class="eyebrow">AI × 協作 × 實作</p>
+      <h1>Vibe Coding：AI 協作開發應用</h1>
+      <p class="hero-description">從想法出發，透過 AI 協作打造生活中的小工具。探索以下實作案例，看看程式如何化為簡單又實用的體驗。</p>
+    </div>
+  </header>
+
+  <main>
+    <div class="section-heading">
+      <h2>實作案例</h2>
+      <p>選擇一個案例，立即開始體驗</p>
+    </div>
+    <section class="case-grid" aria-label="實作案例列表">
+      <article class="case-card">
+        <span class="case-number" aria-hidden="true">01</span>
+        <h3>故事配音</h3>
+        <p>聆聽故事片段配音，切換不同音檔並控制播放，為文字故事增添聲音。</p>
+        <a class="case-link" href="./01_story/index.html">開啟案例</a>
+      </article>
+      <article class="case-card">
+        <span class="case-number" aria-hidden="true">02</span>
+        <h3>午餐訂購清單</h3>
+        <p>整理午餐選項與訂購資訊，快速掌握品項和預算，讓團體訂餐更方便。</p>
+        <a class="case-link" href="./02_lunch/index.html">開啟案例</a>
+      </article>
+      <article class="case-card">
+        <span class="case-number" aria-hidden="true">03</span>
+        <h3>活動音控</h3>
+        <p>播放活動歡迎音效與掌聲，支援音效切換及停止，輕鬆營造現場氣氛。</p>
+        <a class="case-link" href="./03_sound/index.html">開啟案例</a>
+      </article>
+    </section>
+  </main>
+
+  <footer>以 AI 協作，讓每個好點子都能開始實現。</footer>
+</body>
+</html>
