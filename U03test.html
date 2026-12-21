@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vibe Coding</title>
+</head>
+<style>
+    body {
+        font-family: Arial, sans-serif;
+        background-color: #d3d3d3;
+        color: #800080;
+        margin: 0;
+        padding: 20px;
+    }
+
+    h1 {
+        color: #800080;
+        font-weight: bold;
+        cursor: pointer;
+    }
+
+    p {
+        font-family: "標楷體", "DFKai-SB", serif;
+        font-size: 16px;
+        line-height: 1.5;
+    }
+</style>
+
+<body>
+    <h1 id="myh1">Welcome MeowMeow Coding</h1>
+    <hr>
+    <button id="mybtn1">Click Me</button>
+    <p id="myp1">今天的午餐香氣四溢，每一口都美味又令人滿足。</p>
+    <script>
+       console.log("Hello, Moew Coding!");  
+       document.getElementById("myh1").addEventListener("mouseover", function() {
+            this.style.color = "green";
+            this.innerHTML = "這是測試!!";
+        });
+
+         document.getElementById("myh1").addEventListener("mouseout", function() {
+                this.style.color = "#800080";
+                this.innerHTML = "Welcome MeowMeow Coding";
+          });
+      function showAlert() {
+            alert("booom!!");
+            myp1.display = "none";
+        }
+
+        // document.getElementById("mybtn1").addEventListener("click", showAlert);
+        document.getElementById("mybtn1").onclick = showAlert;
+    </script>
+    
+</body>
+</html>
